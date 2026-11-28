@@ -1,5 +1,6 @@
-const cors  = require("cors")
 const express = require("express");
+const cors  = require("cors")
+
 const session  = require("express-session");
 const movieRouter = require("./routes/movieRoutes.js");
 const userRouter = require("./routes/userRoutes.js");

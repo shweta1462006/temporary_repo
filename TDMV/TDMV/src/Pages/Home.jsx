@@ -4,7 +4,7 @@ import axios from "axios";
 export default function Home() {
   const [data, setData] = useState([]);
   let api = axios.create({
-    baseURL:"https://turbo-space-pancake-wr4r5px97w7pc5qwg-3000.app.github.dev"
+    baseURL:"http://localhost:3000/"
   })
 
   // FETCH MOVIES

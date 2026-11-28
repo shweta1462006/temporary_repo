@@ -11,7 +11,7 @@ const loginPage =(req,res)=>{
   res.render("loginPage")
 }
 const RegisterPage =(req,res)=>{
-  res.render("RegisterPage")
+  res.send("RegisterPage")
 }
 const register =async(req,res)=>{
     try {
@@ -32,7 +32,7 @@ const register =async(req,res)=>{
 
     allUsers.push(newUser);
     writeJSON(USER_PATH, allUsers);
-    res.status(201).redirect("/login");
+    res.send("User has been created....")
   } catch (err) {
     console.error(err);
     return;
