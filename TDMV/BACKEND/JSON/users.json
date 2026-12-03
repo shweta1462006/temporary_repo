@@ -1,27 +1,8 @@
 [
   {
-    "id": 1778234553044,
+    "id": 1795888628414,
     "username": "shweta",
-    "password": "shweta@1234"
-  },
-  {
-    "id": 1778234586729,
-    "username": "twinkle",
-    "password": "twinkle@1234"
-  },
-  {
-    "id": 1778234856035,
-    "username": "komal",
-    "password": "komal@1234"
-  },
-  {
-    "id": 1778579957126,
-    "username": "priya",
-    "password": "priya@1234"
-  },
-  {
-    "id": 1778580037907,
-    "username": "priya1",
-    "password": "priya@1234"
+    "password": "$2b$10$DO41.Pzqoy8PRfU1CwOIROSeh7RCbyRu0bq8xLfq9lfDr3HeS255a",
+    "role": "user"
   }
 ]

@@ -1,24 +1,51 @@
-import React from 'react'
-import {Routes,Route} from 'react-router-dom'
-import Home from './Pages/Home.jsx'
-import 'bootstrap/dist/css/bootstrap.min.css';
-import Navbar from './Component/Navbar';
-import WhistedCard from './Component/WhistedCard.jsx';
-import Login from './User_Detail/login_Page.jsx';
-import Register from './User_Detail/Register_Page.jsx';
+import React, { useState } from "react";
+import { Routes, Route } from "react-router-dom";
 
+import Home from "./Pages/Home.jsx";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+import Navbar from "./Component/Navbar.jsx";
+import NetflixRow from "./Pages/NetflixRow.jsx";
+import WhistedCard from "./Component/WhistedCard.jsx";
+import Login from "./Authentication/login_Page.jsx";
+import Register from "./Authentication/Register_Page.jsx";
+import DiscoverPage from "./Pages/DiscoverPage.jsx";
+import Home2 from "./Pages/Home2.jsx";
+import Back_vid from "./Component/Back_vid.jsx";
+import Shows from "./Pages/Shows.jsx";
+import Moviepage from "./Pages/Moviepage.jsx";
 
 export default function App() {
-  return (
 
+  const [username, setUsername] = useState(
+    localStorage.getItem("username") || ""
+  );
+
+  return (
     <>
-<Navbar/>
-    <Routes>
-      <Route path="/" element ={<Home/>}/>
-      <Route path="/whish" element ={<WhistedCard/>}/>
-      <Route path="/login" element ={<Login/>}/>
-      <Route path="/register" element ={<Register/>}/>
-    </Routes>
+      {/* Navbar me username pass karo */}
+ <Navbar username={username} setUsername={setUsername} />
+      <Routes>
+        <Route path="/home" element={<Home />} />
+        <Route path="/" element={<Home2 />} />
+        <Route path="/back" element={<Back_vid />} />
+        <Route path="/shows" element={<Shows />} />
+        <Route path="/movies" element={<Moviepage />} />
+        <Route path="/discover" element={<DiscoverPage />} />
+
+        <Route path="/movie/:id" element={<WhistedCard />} />
+
+        <Route
+          path="/login"
+          element={<Login setUsername={setUsername} />}
+        />
+        <Route path="/net" element={<NetflixRow
+
+    heading="New on Netflix"
+/>}/>
+
+        <Route path="/register" element={<Register />} />
+      </Routes>
     </>
-  )
+  );
 }
