@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link,useNavigate } from "react-router-dom";
 import axios from "axios";
 
 export default function Login({ setUsername }) {
-
+const navigate = useNavigate();
   let api = axios.create({
     baseURL: "http://localhost:3000/user"
   });
@@ -34,10 +34,11 @@ export default function Login({ setUsername }) {
       .then(() => {
 
         setUsername(user.username); // ✅ update navbar state
-
+navigate("/");
         localStorage.setItem("username", user.username);
 
         alert("Login Successful");
+        
 
         setUser({
           username: "",
